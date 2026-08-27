@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鸡西市桂跃达网络科技有限公司 - 重塑企业数字基因</title>
+    <meta name="description" content="鸡西市桂跃达网络科技有限公司，领先的数字化转型合作伙伴，提供云原生架构、大数据分析及AI解决方案。">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0f172a',    // 深海蓝
+                            blue: '#3b82f6',    // 科技蓝
+                            orange: '#f97316',  // 活力橙 (强调色)
+                            light: '#f8fafc',   // 浅灰背景
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -15px rgba(0, 0, 0, 0.05)',
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 基础样式覆盖 */
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+        }
+        
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* 元素显现动画类 */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 选项卡激活样式 */
+        .tab-btn.active {
+            background-color: #0f172a;
+            color: white;
+            border-color: #0f172a;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .tab-content.active {
+            display: grid;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-brand-orange selection:text-white">
+
+    <!-- 1. 顶部公告栏 (Top Bar) -->
+    <div class="bg-brand-navy text-slate-300 text-xs py-2 hidden md:block">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex gap-4">
+                <span><i data-lucide="newspaper" class="inline w-3 h-3 mr-1"></i> 新闻：鸡西市桂跃达网络科技有限公司 荣获 2024 年度最佳云服务商奖项</span>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition-colors">投资者关系</a>
+                <a href="#" class="hover:text-white transition-colors">媒体中心</a>
+                <div class="flex items-center gap-2 border-l border-slate-700 pl-6">
+                    <i data-lucide="phone" class="w-3 h-3"></i> 19603230744
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 导航栏 (Navbar) -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 h-20 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-brand-navy text-white rounded-lg flex items-center justify-center font-bold text-xl group-hover:bg-brand-orange transition-colors duration-300">
+                    <i data-lucide="command" class="w-6 h-6"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-bold text-brand-navy leading-none">桂跃达网络 GUIYUEDA NET</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-8 font-medium text-sm text-slate-600">
+                <a href="#hero" class="hover:text-brand-blue transition-colors">首页</a>
+                <a href="#features" class="hover:text-brand-blue transition-colors">核心优势</a>
+                <a href="#solutions" class="hover:text-brand-blue transition-colors">解决方案</a>
+                <a href="#products" class="hover:text-brand-blue transition-colors">产品体系</a>
+                <a href="#pricing" class="hover:text-brand-blue transition-colors">订阅方案</a>
+                <a href="#resources" class="hover:text-brand-blue transition-colors">资源中心</a>
+            </div>
+
+            <!-- CTA -->
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="#" class="text-sm font-semibold text-brand-navy hover:text-brand-blue">登录系统</a>
+                <a href="#contact" class="px-5 py-2.5 bg-brand-navy text-white text-sm font-bold rounded-full hover:bg-brand-blue hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                    免费试用
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="lg:hidden text-brand-navy" onclick="toggleMenu()">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white z-40 transform translate-x-full transition-transform duration-300 lg:hidden pt-24 px-6">
+            <button class="absolute top-6 right-6 text-brand-navy" onclick="toggleMenu()">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <div class="flex flex-col gap-6 text-xl font-bold text-brand-navy">
+                <a href="#features" onclick="toggleMenu()">核心优势</a>
+                <a href="#solutions" onclick="toggleMenu()">解决方案</a>
+                <a href="#products" onclick="toggleMenu()">产品体系</a>
+                <a href="#pricing" onclick="toggleMenu()">价格方案</a>
+                <a href="#contact" class="text-brand-orange" onclick="toggleMenu()">立即咨询</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3. 英雄区域 (Hero Section) - 左右非对称布局 -->
+    <header id="hero" class="relative pt-16 pb-24 lg:pt-32 lg:pb-40 overflow-hidden bg-white">
+        <!-- 背景装饰 -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-slate-50 rounded-bl-[100px] -z-10 hidden lg:block"></div>
+        <div class="absolute top-20 right-20 w-72 h-72 bg-blue-100 rounded-full blur-3xl opacity-50 mix-blend-multiply filter animate-pulse"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Text Content -->
+                <div class="lg:w-1/2 reveal-on-scroll is-visible">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-orange/10 text-brand-orange text-xs font-bold mb-8 border border-brand-orange/20">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-orange"></span>
+                        </span>
+                        全新 4.0 架构引擎已上线
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold text-brand-navy leading-[1.1] mb-6 tracking-tight">
+                        让数据驱动 <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-orange">商业进化</span>
+                    </h1>
+                    <p class="text-lg text-slate-500 mb-10 leading-relaxed max-w-lg">
+                        鸡西市桂跃达网络科技有限公司 帮助企业打破信息孤岛，构建云端智能生态。从简单的流程自动化到复杂的 AI 决策支持，我们是您最值得信赖的技术后盾。
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="px-8 py-4 bg-brand-orange text-white font-bold rounded-lg shadow-xl shadow-brand-orange/20 hover:bg-orange-600 hover:-translate-y-1 transition-all text-center">
+                            预约演示 Demo
+                        </a>
+                        <a href="#video" class="px-8 py-4 bg-white text-brand-navy border border-slate-200 font-bold rounded-lg hover:bg-slate-50 hover:border-brand-navy transition-all flex items-center justify-center gap-2 group">
+                            <i data-lucide="play-circle" class="w-5 h-5 group-hover:text-brand-blue transition-colors"></i>
+                            一分钟了解我们
+                        </a>
+                    </div>
+                    
+                    <div class="mt-12 flex items-center gap-8 border-t border-slate-100 pt-8">
+                        <div>
+                            <p class="text-3xl font-bold text-brand-navy">500+</p>
+                            <p class="text-xs text-slate-400 uppercase font-semibold">企业客户</p>
+                        </div>
+                        <div class="w-px h-10 bg-slate-200"></div>
+                        <div>
+                            <p class="text-3xl font-bold text-brand-navy">99.9%</p>
+                            <p class="text-xs text-slate-400 uppercase font-semibold">服务可用性</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image/Visual -->
+                <div class="lg:w-1/2 relative reveal-on-scroll">
+                    <!-- 主图容器 -->
+                    <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl shadow-brand-navy/20 animate-float bg-white">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="Dashboard" class="w-full object-cover transform scale-100 hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- 悬浮卡片 1 -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg border border-slate-100 flex items-center gap-4 max-w-xs animate-slide-up">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                                <i data-lucide="trending-up" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">本月增长效率</p>
+                                <p class="text-lg font-bold text-brand-navy">+128.5%</p>
+                            </div>
+                        </div>
+
+                        <!-- 悬浮卡片 2 -->
+                        <div class="absolute top-10 -right-10 bg-brand-navy p-4 rounded-xl shadow-xl flex flex-col gap-2 animate-pulse hidden md:flex">
+                            <div class="flex gap-1">
+                                <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                                <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+                                <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="w-24 h-2 bg-slate-700 rounded"></div>
+                                <div class="w-16 h-2 bg-slate-700 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 装饰点阵 -->
+                    <div class="absolute -bottom-10 -right-10 grid grid-cols-6 gap-2 opacity-20">
+                        <script>
+                            for(let i=0; i<36; i++) document.write('<div class="w-1 h-1 rounded-full bg-brand-blue"></div>');
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 4. 品牌墙 (Logos) -->
+    <section class="py-10 border-y border-slate-100 bg-white">
+        <div class="container mx-auto px-6">
+            <p class="text-center text-xs font-bold text-slate-400 uppercase tracking-widest mb-8">Trusted by industry leaders</p>
+            <div class="flex flex-wrap justify-center gap-12 lg:gap-20 items-center opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <!-- 占位Logo -->
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-800"><i data-lucide="triangle" class="text-brand-blue"></i> ACME Corp</div>
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-800"><i data-lucide="circle" class="text-brand-orange"></i> Globex</div>
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-800"><i data-lucide="square" class="text-indigo-600"></i> Soylent</div>
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-800"><i data-lucide="hexagon" class="text-green-600"></i> Initech</div>
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-800"><i data-lucide="diamond" class="text-purple-600"></i> Umbrella</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 核心价值 (Features) -->
+    <section id="features" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal-on-scroll">
+                <h2 class="text-brand-orange font-bold text-sm uppercase tracking-wider mb-2">Why Choose Us</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">不仅仅是技术供应商，<br>更是您的战略增长伙伴</h3>
+                <p class="text-slate-500">摒弃传统的甲乙方关系，我们深入业务底层，用技术重构商业逻辑。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-soft hover:shadow-xl transition-all duration-300 group reveal-on-scroll">
+                    <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-brand-blue mb-6 group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                        <i data-lucide="zap" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-navy mb-3">极速部署上线</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        基于模块化组件库，我们将产品开发周期缩短 40%。让您的创意以最快速度接受市场检验。
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-soft hover:shadow-xl transition-all duration-300 group reveal-on-scroll delay-100">
+                    <div class="w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center text-brand-orange mb-6 group-hover:bg-brand-orange group-hover:text-white transition-colors">
+                        <i data-lucide="shield-check" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-navy mb-3">金融级数据安全</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        全链路数据加密，符合 ISO27001 标准。无论是公有云还是私有部署，安全永远是我们的底线。
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-soft hover:shadow-xl transition-all duration-300 group reveal-on-scroll delay-200">
+                    <div class="w-14 h-14 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600 mb-6 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <i data-lucide="scale" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-navy mb-3">弹性架构扩展</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        采用云原生微服务架构，系统可随业务量自动扩容。轻松应对“双11”级别的流量洪峰。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 产品与服务 (Products - Grid Layout) -->
+    <section id="products" class="py-24 bg-brand-navy text-white relative overflow-hidden">
+        <!-- 背景纹理 -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">全栈产品体系</h2>
+                    <p class="text-slate-400">覆盖从底层 IaaS 到上层 SaaS 的全链路服务</p>
+                </div>
+                <a href="#" class="text-brand-orange font-bold flex items-center gap-2 hover:gap-4 transition-all mt-4 md:mt-0">
+                    查看完整服务目录 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="lg:col-span-2 bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors reveal-on-scroll">
+                    <i data-lucide="layers" class="w-10 h-10 text-brand-blue mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-2">企业数字化中台</h3>
+                    <p class="text-slate-400 text-sm mb-6">打破部门墙，统一数据口径。包含用户中心、订单中心、支付中心三大核心模块。</p>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">微服务</span>
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Docker</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-gradient-to-br from-brand-orange to-red-600 p-8 rounded-2xl reveal-on-scroll delay-100">
+                    <i data-lucide="smartphone" class="w-10 h-10 text-white mb-6"></i>
+                    <h3 class="text-xl font-bold mb-2">移动端开发</h3>
+                    <p class="text-white/80 text-sm">Flutter / React Native 跨平台方案，一套代码，三端运行。</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors reveal-on-scroll delay-200">
+                    <i data-lucide="cpu" class="w-10 h-10 text-purple-400 mb-6"></i>
+                    <h3 class="text-xl font-bold mb-2">AI 算法集成</h3>
+                    <p class="text-slate-400 text-sm">NLP 自然语言处理、图像识别接口对接。</p>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors reveal-on-scroll delay-300">
+                    <i data-lucide="cloud" class="w-10 h-10 text-cyan-400 mb-6"></i>
+                    <h3 class="text-xl font-bold mb-2">DevOps 运维</h3>
+                    <p class="text-slate-400 text-sm">CI/CD 自动化流水线搭建，服务器全天候监控。</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="lg:col-span-3 bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors reveal-on-scroll delay-400 flex flex-col md:flex-row items-center gap-8">
+                    <div class="flex-1">
+                        <i data-lucide="shopping-cart" class="w-10 h-10 text-green-400 mb-6"></i>
+                        <h3 class="text-2xl font-bold mb-2">新零售电商解决方案</h3>
+                        <p class="text-slate-400 text-sm">支持 O2O、B2B2C 多种商业模式。内置分销裂变、直播带货、会员积分等营销插件，助力品牌实现私域流量变现。</p>
+                    </div>
+                    <div class="w-full md:w-1/3 bg-black/30 rounded-lg p-4">
+                        <!-- Mini Chart -->
+                        <div class="flex items-end justify-between h-20 gap-2">
+                            <div class="w-1/5 bg-slate-600 h-[30%] rounded-sm"></div>
+                            <div class="w-1/5 bg-slate-600 h-[50%] rounded-sm"></div>
+                            <div class="w-1/5 bg-slate-600 h-[40%] rounded-sm"></div>
+                            <div class="w-1/5 bg-brand-orange h-[80%] rounded-sm relative group">
+                                <div class="absolute -top-6 left-0 text-xs bg-white text-black px-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">YoY+80%</div>
+                            </div>
+                            <div class="w-1/5 bg-slate-600 h-[60%] rounded-sm"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 行业解决方案 (Solutions - Tabs) -->
+    <section id="solutions" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-brand-navy">深耕行业场景</h2>
+                <p class="text-slate-500 mt-4">为您定制最适合的数字化转型路径</p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="switchTab('finance')" class="tab-btn active px-6 py-3 rounded-full border border-slate-200 text-slate-600 font-medium hover:border-brand-navy hover:text-brand-navy transition-all">智慧金融</button>
+                <button onclick="switchTab('healthcare')" class="tab-btn px-6 py-3 rounded-full border border-slate-200 text-slate-600 font-medium hover:border-brand-navy hover:text-brand-navy transition-all">数字医疗</button>
+                <button onclick="switchTab('education')" class="tab-btn px-6 py-3 rounded-full border border-slate-200 text-slate-600 font-medium hover:border-brand-navy hover:text-brand-navy transition-all">在线教育</button>
+                <button onclick="switchTab('manufacturing')" class="tab-btn px-6 py-3 rounded-full border border-slate-200 text-slate-600 font-medium hover:border-brand-navy hover:text-brand-navy transition-all">智能制造</button>
+            </div>
+
+            <!-- Content Area -->
+            <div class="bg-slate-50 rounded-3xl p-8 md:p-12 border border-slate-100 min-h-[400px]">
+                
+                <!-- Finance Content -->
+                <div id="finance" class="tab-content active grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-brand-orange font-bold text-sm tracking-wider uppercase mb-2 block">FinTech</span>
+                        <h3 class="text-3xl font-bold text-brand-navy mb-6">构建银行级风控与交易系统</h3>
+                        <ul class="space-y-4 text-slate-600 mb-8">
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-brand-blue w-5 h-5"></i> 实时大数据反欺诈模型</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-brand-blue w-5 h-5"></i> 高并发每秒万级 TPS 交易核心</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-brand-blue w-5 h-5"></i> 区块链供应链金融平台</li>
+                        </ul>
+                        <a href="#" class="text-brand-blue font-bold flex items-center gap-2 hover:gap-3 transition-all">查看案例详情 <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1932&auto=format&fit=crop" class="rounded-xl shadow-2xl" alt="Finance">
+                </div>
+
+                <!-- Healthcare Content -->
+                <div id="healthcare" class="tab-content grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-brand-orange font-bold text-sm tracking-wider uppercase mb-2 block">HealthTech</span>
+                        <h3 class="text-3xl font-bold text-brand-navy mb-6">连接患者与医生的数字桥梁</h3>
+                        <ul class="space-y-4 text-slate-600 mb-8">
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-brand-blue w-5 h-5"></i> 互联网医院 HIS 系统打通</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-brand-blue w-5 h-5"></i> AI 影像辅助诊断</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-brand-blue w-5 h-5"></i> 慢病管理与可穿戴设备数据同步</li>
+                        </ul>
+                        <a href="#" class="text-brand-blue font-bold flex items-center gap-2 hover:gap-3 transition-all">查看案例详情 <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop" class="rounded-xl shadow-2xl" alt="Medical">
+                </div>
+                
+                <!-- Education Content -->
+                <div id="education" class="tab-content grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-brand-orange font-bold text-sm tracking-wider uppercase mb-2 block">EdTech</span>
+                        <h3 class="text-3xl font-bold text-brand-navy mb-6">打破时空限制的在线课堂</h3>
+                        <ul class="space-y-4 text-slate-600 mb-8">
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-brand-blue w-5 h-5"></i> 低延迟互动直播教学系统</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-brand-blue w-5 h-5"></i> 自适应学习路径推荐算法</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-brand-blue w-5 h-5"></i> 题库与自动阅卷 SAAS</li>
+                        </ul>
+                        <a href="#" class="text-brand-blue font-bold flex items-center gap-2 hover:gap-3 transition-all">查看案例详情 <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1974&auto=format&fit=crop" class="rounded-xl shadow-2xl" alt="Education">
+                </div>
+
+                <!-- Manufacturing Content -->
+                <div id="manufacturing" class="tab-content grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-brand-orange font-bold text-sm tracking-wider uppercase mb-2 block">Industry 4.0</span>
+                        <h3 class="text-3xl font-bold text-brand-navy mb-6">工业互联网与物联网平台</h3>
+                        <ul class="space-y-4 text-slate-600 mb-8">
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-brand-blue w-5 h-5"></i> 设备数字孪生可视化</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-brand-blue w-5 h-5"></i> 预测性维护与故障预警</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-brand-blue w-5 h-5"></i> ERP/MES/WMS 系统集成</li>
+                        </ul>
+                        <a href="#" class="text-brand-blue font-bold flex items-center gap-2 hover:gap-3 transition-all">查看案例详情 <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop" class="rounded-xl shadow-2xl" alt="Manufacturing">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. 技术栈无限滚动 (Tech Stack) -->
+    <section class="py-12 bg-white border-y border-slate-100 overflow-hidden">
+        <div class="container mx-auto px-6 mb-8">
+             <p class="text-center text-sm font-semibold text-slate-400">POWERED BY CUTTING-EDGE TECHNOLOGY</p>
+        </div>
+        <div class="relative flex overflow-x-hidden">
+            <div class="py-2 animate-marquee whitespace-nowrap flex gap-16 px-16 text-slate-300 font-bold text-4xl select-none">
+                <span>REACT</span>
+                <span>VUE</span>
+                <span>PYTHON</span>
+                <span>GOLANG</span>
+                <span>DOCKER</span>
+                <span>KUBERNETES</span>
+                <span>AWS</span>
+                <span>TENSORFLOW</span>
+                <span>FLUTTER</span>
+                <span>REDIS</span>
+                <!-- Duplicate -->
+                <span>REACT</span>
+                <span>VUE</span>
+                <span>PYTHON</span>
+                <span>GOLANG</span>
+                <span>DOCKER</span>
+                <span>KUBERNETES</span>
+                <span>AWS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. 交付流程 (Process) -->
+    <section class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-16">
+                <div class="md:w-1/3 reveal-on-scroll">
+                    <h2 class="text-3xl font-bold text-brand-navy mb-4">标准化交付SOP</h2>
+                    <p class="text-slate-500 mb-8">告别混乱的项目管理。我们采用敏捷开发模式，确保项目按时、按质交付，过程透明可控。</p>
+                    <a href="#" class="px-6 py-3 bg-white border border-slate-200 text-brand-navy font-bold rounded-lg shadow-sm hover:shadow-md transition-all inline-block">
+                        下载交付标准文档
+                    </a>
+                </div>
+                <div class="md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-card border-l-4 border-brand-blue reveal-on-scroll delay-100">
+                        <span class="text-5xl font-black text-slate-100 absolute right-6 top-4">01</span>
+                        <h4 class="text-lg font-bold text-brand-navy mb-2 relative z-10">需求分析与原型</h4>
+                        <p class="text-sm text-slate-500 relative z-10">深度调研业务痛点，产出 PRD 文档及高保真原型图，明确功能边界。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-card border-l-4 border-brand-blue reveal-on-scroll delay-200">
+                        <span class="text-5xl font-black text-slate-100 absolute right-6 top-4">02</span>
+                        <h4 class="text-lg font-bold text-brand-navy mb-2 relative z-10">UI 设计与开发</h4>
+                        <p class="text-sm text-slate-500 relative z-10">遵循国际化设计规范。前后端分离开发，每双周进行一次阶段性演示。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-card border-l-4 border-brand-blue reveal-on-scroll delay-300">
+                        <span class="text-5xl font-black text-slate-100 absolute right-6 top-4">03</span>
+                        <h4 class="text-lg font-bold text-brand-navy mb-2 relative z-10">测试与安全审计</h4>
+                        <p class="text-sm text-slate-500 relative z-10">单元测试、压力测试及漏洞扫描。确保上线前代码 Bug 率低于 0.1%。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-card border-l-4 border-brand-orange reveal-on-scroll delay-400">
+                        <span class="text-5xl font-black text-slate-100 absolute right-6 top-4">04</span>
+                        <h4 class="text-lg font-bold text-brand-navy mb-2 relative z-10">部署与运维</h4>
+                        <p class="text-sm text-slate-500 relative z-10">自动化部署上线。提供 7x24 小时故障响应，数据自动备份。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. 数据统计 (Stats) -->
+    <section class="py-20 bg-brand-blue text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-brand-navy/20"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/20">
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">12<span class="text-brand-orange text-2xl">+</span></div>
+                    <p class="text-blue-100 text-sm">年行业经验</p>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">800<span class="text-brand-orange text-2xl">+</span></div>
+                    <p class="text-blue-100 text-sm">成功交付案例</p>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">50<span class="text-brand-orange text-2xl">TB</span></div>
+                    <p class="text-blue-100 text-sm">每日数据处理量</p>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">100<span class="text-brand-orange text-2xl">%</span></div>
+                    <p class="text-blue-100 text-sm">源代码交付</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. 团队介绍 (Team) -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold text-brand-navy mb-16">遇见专家团队</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <div class="group">
+                    <div class="relative overflow-hidden rounded-2xl mb-4">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop" class="w-full h-80 object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110" alt="CTO">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-6">
+                            <div class="flex gap-4 text-white">
+                                <i data-lucide="linkedin" class="w-5 h-5 cursor-pointer hover:text-brand-orange"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-navy">Sarah Zhang</h3>
+                    <p class="text-sm text-brand-blue font-medium">首席技术官</p>
+                </div>
+
+                <div class="group">
+                    <div class="relative overflow-hidden rounded-2xl mb-4">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1974&auto=format&fit=crop" class="w-full h-80 object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110" alt="Product">
+                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-6">
+                            <div class="flex gap-4 text-white">
+                                <i data-lucide="linkedin" class="w-5 h-5 cursor-pointer hover:text-brand-orange"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-navy">Michael Wang</h3>
+                    <p class="text-sm text-brand-blue font-medium">产品总监</p>
+                </div>
+
+                <div class="group">
+                    <div class="bg-slate-100 rounded-2xl h-80 flex flex-col items-center justify-center cursor-pointer hover:bg-brand-navy hover:text-white transition-colors">
+                        <i data-lucide="plus-circle" class="w-12 h-12 mb-4 text-slate-300 group-hover:text-brand-orange"></i>
+                        <h3 class="text-xl font-bold">Join Us</h3>
+                        <p class="text-sm text-slate-400 group-hover:text-slate-300">查看招聘职位</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. 价格方案 (Pricing - New Module) -->
+    <section id="pricing" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+             <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-brand-navy">灵活的合作模式</h2>
+                <p class="text-slate-500 mt-4">无论是初创团队还是大型企业，都能找到合适的方案</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Plan 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-card border border-slate-100 hover:-translate-y-2 transition-transform">
+                    <h3 class="text-xl font-bold text-brand-navy mb-4">项目制开发</h3>
+                    <p class="text-sm text-slate-500 mb-6">适合需求明确的一次性交付项目</p>
+                    <div class="text-4xl font-bold text-brand-navy mb-8">按需报价</div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-600">
+                        <li class="flex gap-2"><i data-lucide="check" class="text-green-500 w-4 h-4"></i> 100% 源码交付</li>
+                        <li class="flex gap-2"><i data-lucide="check" class="text-green-500 w-4 h-4"></i> 1 年免费维护</li>
+                        <li class="flex gap-2"><i data-lucide="check" class="text-green-500 w-4 h-4"></i> 专属项目经理</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 text-center border border-brand-navy text-brand-navy font-bold rounded-lg hover:bg-brand-navy hover:text-white transition-colors">获取报价</a>
+                </div>
+
+                <!-- Plan 2 -->
+                <div class="bg-brand-navy rounded-2xl p-8 shadow-xl relative transform scale-105 z-10">
+                    <div class="absolute top-0 right-0 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">POPULAR</div>
+                    <h3 class="text-xl font-bold text-white mb-4">技术入股/合伙</h3>
+                    <p class="text-sm text-slate-300 mb-6">适合长期发展的创业型产品</p>
+                    <div class="text-4xl font-bold text-white mb-8">开发费 + 股权</div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-300">
+                        <li class="flex gap-2"><i data-lucide="check" class="text-brand-orange w-4 h-4"></i> 成本降低 50%</li>
+                        <li class="flex gap-2"><i data-lucide="check" class="text-brand-orange w-4 h-4"></i> CTO 级技术支持</li>
+                        <li class="flex gap-2"><i data-lucide="check" class="text-brand-orange w-4 h-4"></i> 共享技术资源池</li>
+                        <li class="flex gap-2"><i data-lucide="check" class="text-brand-orange w-4 h-4"></i> 协助融资路演</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 text-center bg-brand-orange text-white font-bold rounded-lg hover:bg-orange-600 transition-colors">申请合伙</a>
+                </div>
+
+                <!-- Plan 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-card border border-slate-100 hover:-translate-y-2 transition-transform">
+                    <h3 class="text-xl font-bold text-brand-navy mb-4">人力外包 (ODC)</h3>
+                    <p class="text-sm text-slate-500 mb-6">组建您专属的远程研发中心</p>
+                    <div class="text-4xl font-bold text-brand-navy mb-8">¥ 20k<span class="text-sm font-normal text-slate-400">/人/月起</span></div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-600">
+                        <li class="flex gap-2"><i data-lucide="check" class="text-green-500 w-4 h-4"></i> 弹性扩缩容</li>
+                        <li class="flex gap-2"><i data-lucide="check" class="text-green-500 w-4 h-4"></i> 节省行政/招聘成本</li>
+                        <li class="flex gap-2"><i data-lucide="check" class="text-green-500 w-4 h-4"></i> 严格的日报周报管理</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 text-center border border-brand-navy text-brand-navy font-bold rounded-lg hover:bg-brand-navy hover:text-white transition-colors">咨询详情</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. 客户评价 (Testimonials) -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+             <div class="flex justify-between items-end mb-12">
+                <h2 class="text-3xl font-bold text-brand-navy">客户口碑</h2>
+                <div class="flex gap-2">
+                    <button class="p-2 rounded-full border border-slate-200 hover:bg-slate-100"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                    <button class="p-2 rounded-full border border-slate-200 hover:bg-slate-100"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 relative">
+                    <i data-lucide="quote" class="w-10 h-10 text-brand-blue/20 absolute top-6 right-6"></i>
+                    <div class="flex gap-1 text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 mb-6 text-sm leading-relaxed">"鸡西市桂跃达网络科技有限公司 团队的技术实力超出了我们的预期。不仅重构了我们的核心业务系统，还将系统性能提升了 300%。"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/100?img=11" class="w-10 h-10 rounded-full" alt="User">
+                        <div>
+                            <p class="font-bold text-brand-navy text-sm">刘总</p>
+                            <p class="text-xs text-slate-500">某上市物流企业 CIO</p>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 relative">
+                    <i data-lucide="quote" class="w-10 h-10 text-brand-blue/20 absolute top-6 right-6"></i>
+                    <div class="flex gap-1 text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 mb-6 text-sm leading-relaxed">"非常专业的团队，沟通成本极低。即使我们内部需求频繁变更，他们也能快速响应并给出合理的解决方案。"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/100?img=32" class="w-10 h-10 rounded-full" alt="User">
+                        <div>
+                            <p class="font-bold text-brand-navy text-sm">Amanda Wu</p>
+                            <p class="text-xs text-slate-500">跨境电商运营总监</p>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 relative hidden md:block">
+                    <i data-lucide="quote" class="w-10 h-10 text-brand-blue/20 absolute top-6 right-6"></i>
+                    <div class="flex gap-1 text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 mb-6 text-sm leading-relaxed">"售后服务非常棒，上线一年来运行稳定。遇到服务器波动时，运维团队甚至比我们先发现并解决问题。"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/100?img=68" class="w-10 h-10 rounded-full" alt="User">
+                        <div>
+                            <p class="font-bold text-brand-navy text-sm">赵先生</p>
+                            <p class="text-xs text-slate-500">教育机构创始人</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 14. 资源下载与常见问题 (FAQ & Resources) -->
+    <section id="resources" class="py-24 bg-brand-navy text-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16">
+                <!-- FAQ -->
+                <div class="lg:w-1/2">
+                    <h2 class="text-2xl font-bold mb-8">常见问题解答</h2>
+                    <div class="space-y-4">
+                        <details class="group bg-white/5 border border-white/10 rounded-lg p-4 cursor-pointer">
+                            <summary class="flex justify-between items-center font-semibold list-none">
+                                <span>开发一个 App 需要多少钱？</span>
+                                <i data-lucide="plus" class="w-4 h-4 group-open:rotate-45 transition-transform"></i>
+                            </summary>
+                            <p class="text-slate-400 text-sm mt-4 leading-relaxed">这取决于功能的复杂程度。简单的展示型 App 可能在 5-10 万左右，而复杂的社交或电商平台可能在 20-50 万甚至更高。建议您联系我们进行详细评估。</p>
+                        </details>
+                        <details class="group bg-white/5 border border-white/10 rounded-lg p-4 cursor-pointer">
+                            <summary class="flex justify-between items-center font-semibold list-none">
+                                <span>项目开发周期一般是多久？</span>
+                                <i data-lucide="plus" class="w-4 h-4 group-open:rotate-45 transition-transform"></i>
+                            </summary>
+                            <p class="text-slate-400 text-sm mt-4 leading-relaxed">一般中型项目周期在 4-8 周。我们会提供详细的甘特图排期表，并设定里程碑节点。</p>
+                        </details>
+                        <details class="group bg-white/5 border border-white/10 rounded-lg p-4 cursor-pointer">
+                            <summary class="flex justify-between items-center font-semibold list-none">
+                                <span>如何保障知识产权？</span>
+                                <i data-lucide="plus" class="w-4 h-4 group-open:rotate-45 transition-transform"></i>
+                            </summary>
+                            <p class="text-slate-400 text-sm mt-4 leading-relaxed">我们在合作前会签署严格的 NDA 保密协议。代码所有权完全归属于客户，我们绝不二次销售。</p>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Resources -->
+                <div class="lg:w-1/2">
+                    <h2 class="text-2xl font-bold mb-8">资源中心</h2>
+                    <div class="bg-brand-blue rounded-2xl p-8 relative overflow-hidden">
+                        <div class="relative z-10">
+                            <h3 class="text-xl font-bold mb-2">2025 企业数字化转型白皮书</h3>
+                            <p class="text-blue-100 text-sm mb-6">包含金融、零售、制造等 5 大行业的 20+ 实战案例解析。</p>
+                            
+                            <form class="flex flex-col gap-4">
+                                <input type="email" placeholder="输入您的工作邮箱" class="w-full px-4 py-3 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                                <button class="w-full py-3 bg-brand-navy text-white font-bold rounded-lg hover:bg-opacity-90 transition-all">免费下载 PDF</button>
+                            </form>
+                        </div>
+                        <i data-lucide="file-text" class="absolute -bottom-4 -right-4 w-40 h-40 text-white/10 rotate-12"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 15. 联系我们 (Contact) -->
+    <section id="contact" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row border border-slate-100">
+                <!-- Info -->
+                <div class="lg:w-2/5 bg-slate-50 p-10 lg:p-12 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-3xl font-bold text-brand-navy mb-6">开始您的项目</h2>
+                        <p class="text-slate-500 mb-10">填写表单，我们的资深产品顾问将在 2 小时内与您联系，提供免费的咨询服务。</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-brand-blue"><i data-lucide="phone" class="w-5 h-5"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase font-bold">咨询热线</p>
+                                    <p class="text-lg font-bold text-brand-navy">19603230744</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-brand-blue"><i data-lucide="mail" class="w-5 h-5"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase font-bold">发送邮件</p>
+                                    <p class="text-lg font-bold text-brand-navy">contact@guiyuedanet.casa</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-brand-blue"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase font-bold">总部地址</p>
+                                    <p class="text-lg font-bold text-brand-navy">黑龙江省鸡西市滴道区白云二号楼0-1-04（申报承诺）</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10 pt-10 border-t border-slate-200">
+                        <p class="text-sm text-slate-400 mb-4">关注我们</p>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center hover:bg-brand-blue hover:text-white transition-all"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center hover:bg-brand-blue hover:text-white transition-all"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center hover:bg-brand-blue hover:text-white transition-all"><i data-lucide="github" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="lg:w-3/5 p-10 lg:p-12">
+                    <form class="space-y-6" onsubmit="event.preventDefault(); alert('提交成功！我们会尽快联系您。')">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-brand-navy mb-2">姓名</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-blue transition-colors" placeholder="您的称呼">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-brand-navy mb-2">联系电话</label>
+                                <input type="tel" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-blue transition-colors" placeholder="手机号码">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold text-brand-navy mb-2">公司名称</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-blue transition-colors" placeholder="您所在的企业">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-brand-navy mb-2">需求类型</label>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="type" class="peer sr-only">
+                                    <div class="px-4 py-2 rounded-lg border border-slate-200 text-sm text-center peer-checked:bg-brand-blue peer-checked:text-white peer-checked:border-brand-blue transition-all hover:bg-slate-50">App开发</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="type" class="peer sr-only">
+                                    <div class="px-4 py-2 rounded-lg border border-slate-200 text-sm text-center peer-checked:bg-brand-blue peer-checked:text-white peer-checked:border-brand-blue transition-all hover:bg-slate-50">系统定制</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="type" class="peer sr-only">
+                                    <div class="px-4 py-2 rounded-lg border border-slate-200 text-sm text-center peer-checked:bg-brand-blue peer-checked:text-white peer-checked:border-brand-blue transition-all hover:bg-slate-50">人力外包</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="type" class="peer sr-only">
+                                    <div class="px-4 py-2 rounded-lg border border-slate-200 text-sm text-center peer-checked:bg-brand-blue peer-checked:text-white peer-checked:border-brand-blue transition-all hover:bg-slate-50">其他咨询</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-brand-navy mb-2">项目描述</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-blue transition-colors" placeholder="请简单描述您的需求、预算范围及预想上线时间..."></textarea>
+                        </div>
+
+                        <button class="w-full py-4 bg-brand-navy text-white font-bold rounded-lg hover:bg-brand-blue shadow-lg shadow-brand-blue/30 transition-all flex items-center justify-center gap-2">
+                            提交咨询申请
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 16. 页脚 (Footer) -->
+    <footer class="bg-slate-900 text-slate-400 pt-20 pb-10 text-sm">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-10 mb-16">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-2 mb-6 text-white text-xl font-bold">
+                        <div class="w-8 h-8 bg-brand-orange rounded flex items-center justify-center"><i data-lucide="command" class="w-5 h-5"></i></div>
+                        鸡西市桂跃达网络科技有限公司
+                    </div>
+                    <p class="mb-6 max-w-xs leading-relaxed">
+                        我们致力于通过前沿技术为企业创造可衡量的商业价值。让数字化转型不再是空洞的口号，而是实实在在的增长引擎。
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">产品服务</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">云原生架构</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">移动端开发</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">数据中台</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">AI 解决方案</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">公司</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">关于我们</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">加入团队</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">新闻动态</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">合作伙伴</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">法律</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">隐私政策</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">服务条款</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">知识产权声明</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p>&copy; 2025 桂跃达网络 GUIYUEDA NET. All rights reserved.</p>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                    System Status: Operational
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-8 right-8 bg-white border border-slate-200 p-3 rounded-full shadow-lg text-brand-navy hover:bg-brand-navy hover:text-white transition-all z-50 group">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Mobile Menu
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('translate-x-full');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            // Remove active class from all buttons and content
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-brand-navy', 'text-white', 'border-brand-navy');
+                btn.classList.add('text-slate-600', 'border-slate-200');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // Add active class to clicked button
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.remove('text-slate-600', 'border-slate-200');
+            activeBtn.classList.add('active', 'bg-brand-navy', 'text-white', 'border-brand-navy');
+
+            // Show content
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+
+        // Navbar Styling on Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md', 'bg-white/95');
+                nav.classList.remove('h-20');
+                nav.classList.add('h-16');
+            } else {
+                nav.classList.remove('shadow-md', 'bg-white/95');
+                nav.classList.remove('h-16');
+                nav.classList.add('h-20');
+            }
+        });
+    </script>
+</body>
+</html>
